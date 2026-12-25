@@ -576,6 +576,14 @@ PS: Снизу тебя кое что будет ждать, а если вер�
       showToast._timer = setTimeout(() => t.classList.remove('show'), 2100);
     };
 
+    const vibratePattern = (pattern) => {
+      try {
+        if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+          navigator.vibrate(pattern);
+        }
+      } catch (_) {}
+    };
+
     const playTone = (freq = 580, duration = 0.09) => {
       if (!sfxEnabled) return;
       try {
@@ -593,6 +601,7 @@ PS: Снизу тебя кое что будет ждать, а если вер�
     };
 
     function playPurr(duration = 1.35) {
+      vibratePattern([70, 45, 90, 45, 110, 45, 130, 45, 110, 45, 90]);
       if (!sfxEnabled) return;
       try {
         const ctx = getAudioCtx();
@@ -726,6 +735,7 @@ PS: Снизу тебя кое что будет ждать, а если вер�
       $('mascot-kitty').style.display = isSpideyMask ? 'none' : 'block';
       $('mascot-spidey').style.display = isSpideyMask ? 'block' : 'none';
       spawnBurst(34);
+      vibratePattern([40, 30, 80]);
       playTone(isSpideyMask ? 440 : 680, 0.18);
       showToast(isSpideyMask ? 'Красно-синий режим Человека-паука активирован 🕷️🔵' : 'Снова нежный режим Spider-Kitty 🎀');
     }
